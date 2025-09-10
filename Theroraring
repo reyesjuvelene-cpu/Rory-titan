@@ -1,0 +1,855 @@
+local DeleteAllAccessories = "No" -- Yes or No
+
+-- keep it 0 if you don't want it
+local face = 0
+local hair = 0
+local AnyAccessory1 = 95016276459071
+local AnyAccessory2 = 108332717363342
+local AnyAccessory3 = 0
+local AnyAccessory4 = 0
+local AnyAccessory5 = 0
+local AnyAccessory6 = 0
+local AnyAccessory7 = 0
+local AnyAccessory8 = 0
+local AnyAccessory9 = 0
+local AnyAccessory10 = 0
+
+-- For R6 Only 
+local Head = 0
+local RightArm = 79756180135369 
+local LeftArm = 100845766039375
+local Torso = 129562542439951
+local RightLeg = 0
+local LeftLeg = 0
+
+-- don't change anything here unless you know
+local function str(e)
+if e == 0 then return end
+local m = game:GetObjects("rbxassetid://" .. e)[1]
+if not m or not m:IsA("Accessory") then return end
+if not m:FindFirstChild("Handle") then return end
+m.Parent  = game.Players.LocalPlayer.Character
+if m:FindFirstChild("ThumbnailConfiguration") then m:FindFirstChild("ThumbnailConfiguration"):Destroy() end
+for _, c in ipairs(game.Players.LocalPlayer.Character:GetDescendants()) do
+for _, f in ipairs(m:WaitForChild("Handle"):GetChildren()) do
+if f:IsA("Attachment") then
+if c:FindFirstChild(f.Name) and c:FindFirstChild(f.Name):IsA("Attachment") then
+local w = Instance.new("Weld", m.Handle)
+w.Name = "AccessoryWeld"
+w.Part0 = m:FindFirstChild("Handle")
+w.Part1 = c
+w.C0 = f.CFrame
+w.C1 = c:FindFirstChild(f.Name).CFrame
+return
+end
+end
+end
+end
+end
+local function stm(e)
+if e == 0 then return end
+local m = game:GetObjects("rbxassetid://" .. e)[1]
+if not m or not m:IsA("Accessory") then return end
+if not m:FindFirstChild("Handle") then return end
+game.Players.LocalPlayer.Character.Head.Transparency = 1
+game.Players.LocalPlayer.Character.Head:FindFirstChild("face").Transparency = 1
+m.Parent  = game.Players.LocalPlayer.Character
+if m:FindFirstChild("ThumbnailConfiguration") then m:FindFirstChild("ThumbnailConfiguration"):Destroy() end
+for _, c in ipairs(game.Players.LocalPlayer.Character:GetDescendants()) do
+for _, f in ipairs(m:WaitForChild("Handle"):GetChildren()) do
+if f:IsA("Attachment") then
+if c:FindFirstChild(f.Name) and c:FindFirstChild(f.Name):IsA("Attachment") then
+local w = Instance.new("Weld", m.Handle)
+w.Name = "AccessoryWeld"
+w.Part0 = m:FindFirstChild("Handle")
+w.Part1 = c
+w.C0 = f.CFrame
+w.C1 = c:FindFirstChild(f.Name).CFrame
+return
+end
+end
+end
+end
+end
+local function rm(r, d)
+if r == 0 then return end
+local m = game:GetObjects("rbxassetid://" .. r)[1]
+if not m or not m:IsA("Accessory") then return end
+if not m:FindFirstChild("Handle") then return end
+local mesh = m.Handle.SpecialMesh.MeshId
+local texture = m.Handle.SpecialMesh.TextureId
+if game.Players.LocalPlayer.Character[d]:FindFirstChildOfClass("SpecialMesh") then game.Players.LocalPlayer.Character[d]:FindFirstChildOfClass("SpecialMesh"):Destroy() end
+local me = Instance.new("SpecialMesh", game.Players.LocalPlayer.Character[d])
+me.MeshId = mesh
+me.TextureId = texture
+end
+if face ~= 0 then
+local er = game:GetObjects("rbxassetid://" .. face)[1]
+if not er:FindFirstChild("face") then return end
+game.Players.LocalPlayer.Character.Head.face.Texture = er.face.Texture
+er:Destroy()
+end
+if DeleteAllAccessories == "Yes" then
+for _, d in ipairs(game.Players.LocalPlayer.Character:GetDescendants()) do
+if d:IsA("Accessory") and d:FindFirstChild("Handle") then
+d:Destroy()
+end
+end
+end
+str(hair)
+str(AnyAccessory1)
+str(AnyAccessory2)
+str(AnyAccessory3)
+str(AnyAccessory4)
+str(AnyAccessory5)
+str(AnyAccessory6)
+str(AnyAccessory7)
+str(AnyAccessory8)
+str(AnyAccessory9)
+str(AnyAccessory10)
+stm(Head)
+rm(RightArm, "Right Arm")
+rm(LeftArm, "Left Arm")
+rm(Torso, "Torso")
+rm(RightLeg, "Right Leg")
+rm(LeftLeg, "Left Leg")
+
+--[[Move 1]]
+local player = game.Players.LocalPlayer
+local playerGui = player.PlayerGui
+local hotbar = playerGui:FindFirstChild("Hotbar")
+local backpack = hotbar:FindFirstChild("Backpack")
+local hotbarFrame = backpack:FindFirstChild("Hotbar")
+local baseButton = hotbarFrame:FindFirstChild("1").Base
+local ToolName = baseButton.ToolName
+ToolName.Text = "Titanic Punch"
+--[[Move 2]]
+local player = game.Players.LocalPlayer
+local playerGui = player.PlayerGui
+local hotbar = playerGui:FindFirstChild("Hotbar")
+local backpack = hotbar:FindFirstChild("Backpack")
+local hotbarFrame = backpack:FindFirstChild("Hotbar")
+local baseButton = hotbarFrame:FindFirstChild("2").Base
+local ToolName = baseButton.ToolName
+ToolName.Text = "Guard Beatdown"
+--[[Move 3]]
+local player = game.Players.LocalPlayer
+local playerGui = player.PlayerGui
+local hotbar = playerGui:FindFirstChild("Hotbar")
+local backpack = hotbar:FindFirstChild("Backpack")
+local hotbarFrame = backpack:FindFirstChild("Hotbar")
+local baseButton = hotbarFrame:FindFirstChild("3").Base
+local ToolName = baseButton.ToolName
+ToolName.Text = "Gateaway Kick"
+--[[Move 4]]
+local player = game.Players.LocalPlayer
+local playerGui = player.PlayerGui
+local hotbar = playerGui:FindFirstChild("Hotbar")
+local backpack = hotbar:FindFirstChild("Backpack")
+local hotbarFrame = backpack:FindFirstChild("Hotbar")
+local baseButton = hotbarFrame:FindFirstChild("4").Base
+local ToolName = baseButton.ToolName
+ToolName.Text = "Upperkick"
+--[[Animations]]
+ 
+--[[Move 1]]
+ 
+local animationId = 10468665991
+ 
+ 
+local player = game.Players.LocalPlayer
+ 
+local character = player.Character or player.CharacterAdded:Wait()
+ 
+local humanoid = character:WaitForChild("Humanoid")
+ 
+ 
+local function onAnimationPlayed(animationTrack)
+ 
+    if animationTrack.Animation.AnimationId == "rbxassetid://" .. animationId then
+ 
+ 
+local p = game.Players.LocalPlayer
+ 
+local Humanoid = p.Character:WaitForChild("Humanoid")
+ 
+ 
+for _, animTrack in pairs(Humanoid:GetPlayingAnimationTracks()) do
+ 
+    animTrack:Stop()
+ 
+end
+ 
+ 
+local AnimAnim = Instance.new("Animation")
+ 
+AnimAnim.AnimationId = "rbxassetid://100059874351664"
+ 
+local Anim = Humanoid:LoadAnimation(AnimAnim)
+ 
+ 
+local startTime = 0
+ 
+ 
+Anim:Play()
+ 
+Anim:AdjustSpeed(0.1)
+ 
+Anim.TimePosition = startTime
+ 
+Anim:AdjustSpeed(0.3)
+task.wait(0.8)
+local final1 = game.ReplicatedStorage.Resources.DoomFinish.Strike2["Part"].Strike:Clone()
+final1.Parent = game.Players.LocalPlayer.Character["Left Arm"]
+for _, child in ipairs(final1:GetChildren()) do
+    if child:IsA("ParticleEmitter") then -- Check if the child is a ParticleEmitter
+        child:Emit(5) -- Emit 20 particles
+    end
+end
+
+
+
+    end
+ 
+end
+ 
+--[[END OF MOVE 1 ANIM]]
+ 
+--[[Move 2]]
+ 
+ 
+humanoid.AnimationPlayed:Connect(onAnimationPlayed)
+ 
+ 
+local animationId = 10466974800
+ 
+ 
+local player = game.Players.LocalPlayer
+ 
+local character = player.Character or player.CharacterAdded:Wait()
+ 
+local humanoid = character:WaitForChild("Humanoid")
+ 
+ 
+local function onAnimationPlayed(animationTrack)
+ 
+    if animationTrack.Animation.AnimationId == "rbxassetid://" .. animationId then
+ 
+ 
+local p = game.Players.LocalPlayer
+ 
+local Humanoid = p.Character:WaitForChild("Humanoid")
+ 
+ 
+for _, animTrack in pairs(Humanoid:GetPlayingAnimationTracks()) do
+ 
+    animTrack:Stop()
+ 
+end
+ 
+ 
+local AnimAnim = Instance.new("Animation")
+ 
+AnimAnim.AnimationId = "rbxassetid://16311141574"
+ 
+local Anim = Humanoid:LoadAnimation(AnimAnim)
+ 
+ 
+local startTime = 0
+ 
+ 
+Anim:Play()
+ 
+Anim:AdjustSpeed(1.1)
+ 
+Anim.TimePosition = startTime
+ 
+Anim:AdjustSpeed(1.8)
+task.wait(0.2)
+local final1 = game.ReplicatedStorage.Resources.HeavyKick["HeavyHit"].g:Clone()
+final1.Parent = game.Players.LocalPlayer.Character["HumanoidRootPart"]
+for _, child in ipairs(final1:GetChildren()) do
+    if child:IsA("ParticleEmitter") then -- Check if the child is a ParticleEmitter
+        child:Emit(40) -- Emit 20 particles
+    end
+end
+
+    end
+ 
+end
+ 
+--[[END OF MOVE 2 ANIM]]
+ 
+--[[Move 3]]
+ 
+ 
+humanoid.AnimationPlayed:Connect(onAnimationPlayed)
+ 
+ 
+local animationId = 10471336737
+ 
+ 
+local player = game.Players.LocalPlayer
+ 
+local character = player.Character or player.CharacterAdded:Wait()
+ 
+local humanoid = character:WaitForChild("Humanoid")
+ 
+ 
+local function onAnimationPlayed(animationTrack)
+ 
+    if animationTrack.Animation.AnimationId == "rbxassetid://" .. animationId then
+ 
+ 
+local p = game.Players.LocalPlayer
+ 
+local Humanoid = p.Character:WaitForChild("Humanoid")
+ 
+ 
+for _, animTrack in pairs(Humanoid:GetPlayingAnimationTracks()) do
+ 
+    animTrack:Stop()
+ 
+end
+ 
+ 
+local AnimAnim = Instance.new("Animation")
+ 
+AnimAnim.AnimationId = "rbxassetid://17889461810"
+ 
+local Anim = Humanoid:LoadAnimation(AnimAnim)
+ 
+ 
+local startTime = 0
+ 
+ 
+Anim:Play()
+ 
+Anim:AdjustSpeed(0)
+ 
+Anim.TimePosition = startTime
+ 
+Anim:AdjustSpeed(0.6)
+task.wait(0.4)
+local final1 = game.ReplicatedStorage.Emotes.VFX.RealAssets.Ember["Part"].HitEmber:Clone()
+final1.Parent = game.Players.LocalPlayer.Character["Left Leg"]
+for _, child in ipairs(final1:GetChildren()) do
+    if child:IsA("ParticleEmitter") then -- Check if the child is a ParticleEmitter
+        child:Emit(20) -- Emit 20 particles
+    end
+end
+ 
+delay(1.8, function()
+ 
+    Anim:Stop()
+ 
+end)
+ 
+ 
+    end
+ 
+end
+ 
+--[[END OF MOVE 3 ANIM]]
+ 
+--[[Move 4]]
+ 
+ 
+humanoid.AnimationPlayed:Connect(onAnimationPlayed)
+ 
+ 
+local animationId = 12510170988
+ 
+ 
+local player = game.Players.LocalPlayer
+ 
+local character = player.Character or player.CharacterAdded:Wait()
+ 
+local humanoid = character:WaitForChild("Humanoid")
+ 
+ 
+local function onAnimationPlayed(animationTrack)
+ 
+    if animationTrack.Animation.AnimationId == "rbxassetid://" .. animationId then
+ 
+local p = game.Players.LocalPlayer
+ 
+local Humanoid = p.Character:WaitForChild("Humanoid")
+ 
+ 
+for _, animTrack in pairs(Humanoid:GetPlayingAnimationTracks()) do
+ 
+    animTrack:Stop()
+ 
+end
+ 
+ 
+local AnimAnim = Instance.new("Animation")
+ 
+AnimAnim.AnimationId = "rbxassetid://18179181663"
+ 
+local Anim = Humanoid:LoadAnimation(AnimAnim)
+ 
+ 
+local startTime = 0
+ 
+ 
+Anim:Play()
+ 
+Anim:AdjustSpeed(0)
+ 
+Anim.TimePosition = startTime
+ 
+Anim:AdjustSpeed(1)
+task.wait(0.6)
+local final1 = game.ReplicatedStorage.Resources.DogVariant["Leap"].Attachment:Clone()
+final1.Parent = game.Players.LocalPlayer.Character["Right Leg"]
+for _, child in ipairs(final1:GetChildren()) do
+    if child:IsA("ParticleEmitter") then -- Check if the child is a ParticleEmitter
+        child:Emit(20) -- Emit 20 particles
+    end
+end
+ 
+ 
+    end
+ 
+end
+ 
+--[[END OF MOVE 4 ANIM]]
+ 
+--[[Wall combo]]
+ 
+humanoid.AnimationPlayed:Connect(onAnimationPlayed)
+ 
+local animationId = 15955393872
+ 
+ 
+local player = game.Players.LocalPlayer
+ 
+local character = player.Character or player.CharacterAdded:Wait()
+ 
+local humanoid = character:WaitForChild("Humanoid")
+ 
+ 
+local function onAnimationPlayed(animationTrack)
+ 
+    if animationTrack.Animation.AnimationId == "rbxassetid://" .. animationId then
+ 
+local p = game.Players.LocalPlayer
+ 
+local Humanoid = p.Character:WaitForChild("Humanoid")
+ 
+ 
+for _, animTrack in pairs(Humanoid:GetPlayingAnimationTracks()) do
+ 
+    animTrack:Stop()
+ 
+end
+ 
+ 
+local AnimAnim = Instance.new("Animation")
+ 
+AnimAnim.AnimationId = "rbxassetid://15943915877"
+ 
+local Anim = Humanoid:LoadAnimation(AnimAnim)
+ 
+ 
+local startTime = 0.05
+ 
+ 
+Anim:Play()
+ 
+Anim:AdjustSpeed(0)
+ 
+Anim.TimePosition = startTime
+ 
+Anim:AdjustSpeed(1)
+ 
+ 
+    end
+ 
+end
+ 
+--[[END OF WALL COMBO ANIM]]
+ 
+--[[Ult Activation]]
+ 
+humanoid.AnimationPlayed:Connect(onAnimationPlayed)
+ 
+ 
+local animationId = 12447707844
+ 
+ 
+local player = game.Players.LocalPlayer
+ 
+local character = player.Character or player.CharacterAdded:Wait()
+ 
+local humanoid = character:WaitForChild("Humanoid")
+ 
+ 
+local function onAnimationPlayed(animationTrack)
+ 
+    if animationTrack.Animation.AnimationId == "rbxassetid://" .. animationId then
+ 
+local p = game.Players.LocalPlayer
+ 
+local Humanoid = p.Character:WaitForChild("Humanoid")
+ 
+ 
+for _, animTrack in pairs(Humanoid:GetPlayingAnimationTracks()) do
+ 
+    animTrack:Stop()
+ 
+end
+ 
+ 
+local AnimAnim = Instance.new("Animation")
+ 
+AnimAnim.AnimationId = "rbxassetid://133818134745501"
+ 
+local Anim = Humanoid:LoadAnimation(AnimAnim)
+ 
+ 
+local startTime = 0
+ 
+ 
+Anim:Play()
+ 
+Anim:AdjustSpeed(0)
+ 
+Anim.TimePosition = startTime
+ 
+Anim:AdjustSpeed(1)
+ 
+    end
+ 
+end
+
+--[[END OF ULT ACTIVATION ANIM]]
+
+ 
+ 
+
+
+--[[Move 1]]
+ 
+local animationId = 11343318134
+ 
+ 
+local player = game.Players.LocalPlayer
+ 
+local character = player.Character or player.CharacterAdded:Wait()
+ 
+local humanoid = character:WaitForChild("Humanoid")
+ 
+ 
+local function onAnimationPlayed(animationTrack)
+ 
+    if animationTrack.Animation.AnimationId == "rbxassetid://" .. animationId then
+ 
+ 
+local p = game.Players.LocalPlayer
+ 
+local Humanoid = p.Character:WaitForChild("Humanoid")
+ 
+ 
+for _, animTrack in pairs(Humanoid:GetPlayingAnimationTracks()) do
+ 
+    animTrack:Stop()
+ 
+end
+ 
+ 
+local AnimAnim = Instance.new("Animation")
+ 
+AnimAnim.AnimationId = "rbxassetid://13073745835"
+ 
+local Anim = Humanoid:LoadAnimation(AnimAnim)
+ 
+ 
+local startTime = 0
+ 
+ 
+Anim:Play()
+ 
+Anim:AdjustSpeed(0.1)
+ 
+Anim.TimePosition = startTime
+ 
+Anim:AdjustSpeed(2)
+
+    end
+ 
+end
+ 
+--[[END OF MOVE 1 ANIM]]
+ 
+--[[Move 2]]
+ 
+ 
+humanoid.AnimationPlayed:Connect(onAnimationPlayed)
+ 
+ 
+local animationId = 11365563255
+ 
+ 
+local player = game.Players.LocalPlayer
+ 
+local character = player.Character or player.CharacterAdded:Wait()
+ 
+local humanoid = character:WaitForChild("Humanoid")
+ 
+ 
+local function onAnimationPlayed(animationTrack)
+ 
+    if animationTrack.Animation.AnimationId == "rbxassetid://" .. animationId then
+ 
+ 
+local p = game.Players.LocalPlayer
+ 
+local Humanoid = p.Character:WaitForChild("Humanoid")
+ 
+ 
+for _, animTrack in pairs(Humanoid:GetPlayingAnimationTracks()) do
+ 
+    animTrack:Stop()
+ 
+end
+ 
+ 
+local AnimAnim = Instance.new("Animation")
+ 
+AnimAnim.AnimationId = "rbxassetid://16139108718"
+ 
+local Anim = Humanoid:LoadAnimation(AnimAnim)
+ 
+ 
+local startTime = 0
+ 
+ 
+Anim:Play()
+ 
+Anim:AdjustSpeed(1)
+ 
+Anim.TimePosition = startTime
+ 
+Anim:AdjustSpeed(0.3)
+
+    end
+ 
+end
+ 
+--[[END OF MOVE 2 ANIM]]
+ 
+--[[Move 3]]
+ 
+ 
+humanoid.AnimationPlayed:Connect(onAnimationPlayed)
+ 
+ 
+local animationId = 12983333733
+ 
+ 
+local player = game.Players.LocalPlayer
+ 
+local character = player.Character or player.CharacterAdded:Wait()
+ 
+local humanoid = character:WaitForChild("Humanoid")
+ 
+ 
+local function onAnimationPlayed(animationTrack)
+ 
+    if animationTrack.Animation.AnimationId == "rbxassetid://" .. animationId then
+ 
+ 
+local p = game.Players.LocalPlayer
+ 
+local Humanoid = p.Character:WaitForChild("Humanoid")
+ 
+ 
+for _, animTrack in pairs(Humanoid:GetPlayingAnimationTracks()) do
+ 
+    animTrack:Stop()
+ 
+end
+ 
+ 
+local AnimAnim = Instance.new("Animation")
+ 
+AnimAnim.AnimationId = "rbxassetid://12983333733"
+ 
+local Anim = Humanoid:LoadAnimation(AnimAnim)
+ 
+ 
+local startTime = 0.9
+ 
+ 
+Anim:Play()
+ 
+Anim:AdjustSpeed(0)
+ 
+Anim.TimePosition = startTime
+ 
+Anim:AdjustSpeed(0.9)
+task.wait(6)
+local final1 = game.ReplicatedStorage.Resources.KJEffects["KJWallCombo"].FinalImpact.Attachment:Clone()
+final1.Parent = game.Players.LocalPlayer.Character["Right Arm"]
+for _, child in ipairs(final1:GetChildren()) do
+    if child:IsA("ParticleEmitter") then -- Check if the child is a ParticleEmitter
+        child:Emit(1) -- Emit 20 particles
+    end
+end
+local final2 = game.ReplicatedStorage.Resources.KJEffects["KJWallCombo"].FinalImpact.Origin:Clone()
+final2.Parent = game.Players.LocalPlayer.Character["Right Arm"]
+    for _, child in ipairs(final2:GetChildren()) do
+        if child:IsA("ParticleEmitter") then -- Check if the child is a ParticleEmitter
+            child:Emit(1) -- Emit 20 particles
+        end
+    end
+local final3 = game.ReplicatedStorage.Resources.KJEffects["KJWallCombo"].FinalImpact.Attachment:Clone()
+final3.Parent = game.Players.LocalPlayer.Character["Right Arm"]
+    for _, child in ipairs(final3:GetChildren()) do
+        if child:IsA("ParticleEmitter") then -- Check if the child is a ParticleEmitter
+            child:Emit(1) -- Emit 20 particles
+        end
+    end
+local final4 = game.ReplicatedStorage.Resources.KJEffects["KJWallCombo"].FinalImpact.Attachment:Clone()
+final4.Parent = game.Players.LocalPlayer.Character["Torso"]
+    for _, child in ipairs(final4:GetChildren()) do
+        if child:IsA("ParticleEmitter") then -- Check if the child is a ParticleEmitter
+            child:Emit(1) -- Emit 20 particles
+        end
+    end
+local final5 = game.ReplicatedStorage.Resources.KJEffects["KJWallCombo"].FinalImpact.Attachment:Clone()
+final5.Parent = game.Players.LocalPlayer.Character["Torso"]
+    for _, child in ipairs(final5:GetChildren()) do
+        if child:IsA("ParticleEmitter") then -- Check if the child is a ParticleEmitter
+            child:Emit(1) -- Emit 20 particles
+        end
+    end
+local final6 = game.ReplicatedStorage.Resources.KJEffects["KJWallCombo"].FinalImpact.Attachment:Clone()
+final6.Parent = game.Players.LocalPlayer.Character["Torso"]
+    for _, child in ipairs(final6:GetChildren()) do
+        if child:IsA("ParticleEmitter") then -- Check if the child is a ParticleEmitter
+            child:Emit(1) -- Emit 20 particles
+        end
+    end
+ 
+delay(1.8, function()
+ 
+    Anim:Stop()
+ 
+end)
+ 
+ 
+    end
+ 
+end
+ 
+--[[END OF MOVE 3 ANIM]]
+ 
+
+
+
+--[[Execute Anims (Animations when you execute script]]
+ 
+local p = game.Players.LocalPlayer
+local Humanoid = p.Character:WaitForChild("Humanoid")
+ 
+for _, animTrack in pairs(Humanoid:GetPlayingAnimationTracks()) do
+    animTrack:Stop()
+end
+ 
+local AnimAnim = Instance.new("Animation")
+AnimAnim.AnimationId = "rbxassetid://119325239112989" -- Replace with your animation ID
+ 
+local Anim = Humanoid:LoadAnimation(AnimAnim)
+ 
+local startTime = 0
+ 
+Anim:Play()
+Anim:AdjustSpeed(0)
+Anim.TimePosition = startTime
+Anim:AdjustSpeed(1)
+ 
+--[[END OF EXECUTE ANIMS]]
+
+
+
+
+--sfx section
+--first move sfx
+local function onAnimationPlayed(animTrack)
+task.wait(0.7)
+    if animTrack.Animation and animTrack.Animation.AnimationId == "rbxassetid://10468665991" then
+        local s = Instance.new("Sound")
+        s.SoundId = "rbxassetid://109311914606331"
+        s.Volume = 4
+        s.Parent = game.Players.LocalPlayer.Character
+        s:Play()
+    end
+end
+
+game.Players.LocalPlayer.Character.Humanoid.AnimationPlayed:Connect(onAnimationPlayed)
+
+--second part for move 1
+local function onAnimationPlayed(animTrack)
+task.wait(0)
+    if animTrack.Animation and animTrack.Animation.AnimationId == "rbxassetid://10468665991" then
+        local s = Instance.new("Sound")
+        s.SoundId = "rbxassetid://83762207204337"
+        s.Volume = 4
+        s.Parent = game.Players.LocalPlayer.Character
+        s:Play()
+    end
+end
+
+
+game.Players.LocalPlayer.Character.Humanoid.AnimationPlayed:Connect(onAnimationPlayed)
+
+--second move
+local function onAnimationPlayed(animTrack)
+task.wait(0)
+    if animTrack.Animation and animTrack.Animation.AnimationId == "rbxassetid://10466974800" then
+        local s = Instance.new("Sound")
+        s.SoundId = "rbxassetid://87523965330187"
+        s.Volume = 2
+        s.Parent = game.Players.LocalPlayer.Character
+        s:Play()
+    end
+end
+
+game.Players.LocalPlayer.Character.Humanoid.AnimationPlayed:Connect(onAnimationPlayed)
+
+--move 3
+local function onAnimationPlayed(animTrack)
+task.wait(0)
+    if animTrack.Animation and animTrack.Animation.AnimationId == "rbxassetid://10471336737" then
+        local s = Instance.new("Sound")
+        s.SoundId = "rbxassetid://476693943"
+        s.Volume = 4
+        s.Parent = game.Players.LocalPlayer.Character
+        s:Play()
+    end
+end
+
+game.Players.LocalPlayer.Character.Humanoid.AnimationPlayed:Connect(onAnimationPlayed)
+
+--part 2 of move 3
+local function onAnimationPlayed(animTrack)
+task.wait(0.3)
+    if animTrack.Animation and animTrack.Animation.AnimationId == "rbxassetid://10471336737" then
+        local s = Instance.new("Sound")
+        s.SoundId = "rbxassetid://18328986806"
+        s.Volume = 4
+        s.Parent = game.Players.LocalPlayer.Character
+        s:Play()
+    end
+end
+
+game.Players.LocalPlayer.Character.Humanoid.AnimationPlayed:Connect(onAnimationPlayed)
+
+--move 4 
+local function onAnimationPlayed(animTrack)
+task.wait(0.7)
+    if animTrack.Animation and animTrack.Animation.Anim
